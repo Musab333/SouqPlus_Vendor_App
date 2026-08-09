@@ -4,16 +4,19 @@
 // utility in the flutter_test package. For example, you can send tap and scroll
 // gestures. You can also use WidgetTester to find child widgets in the widget
 // tree, read text, and verify that the values of widget properties are correct.
-
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:souqplus_vendor_app/core/Cache/cache_helper.dart';
 
-import 'package:souqplus_vendor_app/main.dart';
+import 'package:souqplus_vendor_app/souqplus_app.dart';
 
 void main() {
   testWidgets('Counter increments smoke test', (WidgetTester tester) async {
     // Build our app and trigger a frame.
-    await tester.pumpWidget(const MyApp());
+    final bool onBoarding =
+        CacheHelper.sharedPreferences.getBool('onboarding') ?? false;
+    // Run the app with the onboarding status
+    runApp(SouqPlusApp(onBoarding: onBoarding));
 
     // Verify that our counter starts at 0.
     expect(find.text('0'), findsOneWidget);
