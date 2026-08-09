@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
-import 'package:souqplus_vendor_app/core/routing/app_router.dart';
 import 'package:souqplus_vendor_app/core/routing/routes_app.dart';
 import 'package:souqplus_vendor_app/core/themes/app_theme.dart';
 

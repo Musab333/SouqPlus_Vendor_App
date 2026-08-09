@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:souqplus_vendor_app/core/Cache/secure_storage_helper.dart';
 import 'package:souqplus_vendor_app/core/routing/routes_app.dart';
 import 'package:souqplus_vendor_app/core/themes/color_manager.dart';
 import 'package:souqplus_vendor_app/core/themes/font_weight_helper.dart';
