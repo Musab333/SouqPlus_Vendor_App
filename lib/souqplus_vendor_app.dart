@@ -4,9 +4,9 @@ import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:souqplus_vendor_app/core/routing/routes_app.dart';
 import 'package:souqplus_vendor_app/core/themes/app_theme.dart';
 
-class SouqPlusApp extends StatelessWidget {
+class SouqPlusVendorApp extends StatelessWidget {
   final bool onBoarding;
-  const SouqPlusApp({super.key, required this.onBoarding});
+  const SouqPlusVendorApp({super.key, required this.onBoarding});
 
   @override
   Widget build(BuildContext context) {
@@ -15,7 +15,7 @@ class SouqPlusApp extends StatelessWidget {
       minTextAdapt: true,
       splitScreenMode: true,
       child: MaterialApp(
-        title: 'SouqPlus App',
+        title: 'SouqPlus Vendor App',
         debugShowCheckedModeBanner: false,
         supportedLocales: const [
           Locale('ar', 'AE'), // العربية

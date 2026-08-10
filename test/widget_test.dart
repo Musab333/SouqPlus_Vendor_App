@@ -8,7 +8,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:souqplus_vendor_app/core/Cache/cache_helper.dart';
 
-import 'package:souqplus_vendor_app/souqplus_app.dart';
+import 'package:souqplus_vendor_app/souqplus_vendor_app.dart';
 
 void main() {
   testWidgets('Counter increments smoke test', (WidgetTester tester) async {
@@ -16,7 +16,7 @@ void main() {
     final bool onBoarding =
         CacheHelper.sharedPreferences.getBool('onboarding') ?? false;
     // Run the app with the onboarding status
-    runApp(SouqPlusApp(onBoarding: onBoarding));
+    runApp(SouqPlusVendorApp(onBoarding: onBoarding));
 
     // Verify that our counter starts at 0.
     expect(find.text('0'), findsOneWidget);

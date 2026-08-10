@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:souqplus_vendor_app/core/Cache/cache_helper.dart';
 import 'package:souqplus_vendor_app/core/database/sqliteDB.dart';
-import 'package:souqplus_vendor_app/souqplus_app.dart';
+import 'package:souqplus_vendor_app/souqplus_vendor_app.dart';
 
 // Entry point of the application
 Future<void> main() async {
@@ -15,5 +15,5 @@ Future<void> main() async {
   final bool onBoarding =
       CacheHelper.sharedPreferences.getBool('onboarding') ?? false;
   // Run the app with the onboarding status
-  runApp(SouqPlusApp(onBoarding: onBoarding));
+  runApp(SouqPlusVendorApp(onBoarding: onBoarding));
 }
