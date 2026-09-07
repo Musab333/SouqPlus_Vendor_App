@@ -7,7 +7,6 @@ import 'package:souqplus_vendor_app/core/themes/app_theme.dart';
 class SouqPlusVendorApp extends StatelessWidget {
   final bool onBoarding;
   const SouqPlusVendorApp({super.key, required this.onBoarding});
-
   @override
   Widget build(BuildContext context) {
     return ScreenUtilInit(
