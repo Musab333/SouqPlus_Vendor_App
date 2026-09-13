@@ -1,6 +1,6 @@
 /// API constants — base URL, timeouts, and common endpoint paths.
-class ApiConstants {
-  ApiConstants._();
+class ApiEndpoints {
+  ApiEndpoints._();
 
   // TODO: confirm exact base URL with backend
   static const String baseUrl = 'https://api.souqplus.com/api/v1';
@@ -11,6 +11,7 @@ class ApiConstants {
   // Auth endpoints
   static const String login = '/auth/login';
   static const String register = '/auth/register';
+  static String token = "token";
 
   // Home endpoints
   static const String banners = '/home/banners';

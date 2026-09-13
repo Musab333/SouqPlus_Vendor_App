@@ -1,4 +1,4 @@
-import 'package:souqplus_vendor_app/core/networking/api_result.dart';
+import 'package:souqplus_vendor_app/core/networking/api/api_result.dart';
 import 'package:souqplus_vendor_app/features/authentication/domain/entities/user_entity.dart';
 
 /// Abstract auth repository — domain contract for authentication operations.

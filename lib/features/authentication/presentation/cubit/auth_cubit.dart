@@ -1,6 +1,6 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:souqplus_vendor_app/core/Cache/secure_storage_helper.dart';
-import 'package:souqplus_vendor_app/core/networking/api_result.dart';
+import 'package:souqplus_vendor_app/core/cache/secure_storage_helper.dart';
+import 'package:souqplus_vendor_app/core/networking/api/api_result.dart';
 import 'package:souqplus_vendor_app/features/authentication/data/datasources/auth_remote_data_source.dart';
 import 'package:souqplus_vendor_app/features/authentication/data/repositories/auth_repository_impl.dart';
 import 'package:souqplus_vendor_app/features/authentication/domain/usecases/login_usecase.dart';

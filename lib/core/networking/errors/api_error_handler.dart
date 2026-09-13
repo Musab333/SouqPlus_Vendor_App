@@ -1,5 +1,7 @@
+import 'dart:ffi';
+
 import 'package:dio/dio.dart';
-import 'package:souqplus_vendor_app/core/networking/api_error_model.dart';
+import 'package:souqplus_vendor_app/core/networking/errors/api_error_model.dart';
 
 /// Maps Dio exceptions and generic errors to a consistent [ApiErrorModel].
 class ApiErrorHandler {
@@ -40,8 +42,9 @@ class ApiErrorHandler {
       case DioExceptionType.unknown:
         return const ApiErrorModel(message: 'حدث خطأ غير متوقع، حاول مرة أخرى');
       case DioExceptionType.transformTimeout:
-        // TODO: Handle this case.
-        throw UnimplementedError();
+        return const ApiErrorModel(
+          message: 'حدث خطأ في زمن الاستجابة، حاول مرة أخرى',
+        );
     }
   }
 

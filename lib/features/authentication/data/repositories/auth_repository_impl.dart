@@ -1,6 +1,6 @@
 
-import 'package:souqplus_vendor_app/core/networking/api_error_handler.dart';
-import 'package:souqplus_vendor_app/core/networking/api_result.dart';
+import 'package:souqplus_vendor_app/core/networking/api/api_result.dart';
+import 'package:souqplus_vendor_app/core/networking/errors/api_error_handler.dart';
 import 'package:souqplus_vendor_app/features/authentication/data/datasources/auth_remote_data_source.dart';
 import 'package:souqplus_vendor_app/features/authentication/data/models/login_request_model.dart';
 import 'package:souqplus_vendor_app/features/authentication/data/models/register_request_model.dart';

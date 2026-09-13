@@ -1,4 +1,5 @@
-import 'package:souqplus_vendor_app/core/networking/api_error_model.dart';
+
+import 'package:souqplus_vendor_app/core/networking/errors/api_error_model.dart';
 
 /// Sealed result type for API calls — avoids external dependency on dartz.
 sealed class ApiResult<T> {

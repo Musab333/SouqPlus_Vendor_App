@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:souqplus_vendor_app/core/Cache/cache_helper.dart';
+import 'package:souqplus_vendor_app/core/cache/cache_helper.dart';
 import 'package:souqplus_vendor_app/core/database/sqliteDB.dart';
 import 'package:souqplus_vendor_app/souqplus_vendor_app.dart';
 
@@ -9,7 +9,7 @@ Future<void> main() async {
   // Initialize Database
   await SQLiteDatabase().database;
   // Initialize Cache
-  await CacheHelper.init();
+  await CacheHelper().init();
   // Initialize date formatting for Arabic locale
   //await initializeDateFormatting('ar');
   final bool onBoarding =
