@@ -1,4 +1,5 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:souqplus_vendor_app/core/cache/cache_helper.dart';
 import 'package:souqplus_vendor_app/core/cache/secure_storage_helper.dart';
 import 'package:souqplus_vendor_app/core/networking/api/api_result.dart';
 import 'package:souqplus_vendor_app/features/authentication/data/datasources/auth_remote_data_source.dart';
@@ -9,10 +10,10 @@ import 'package:souqplus_vendor_app/features/authentication/presentation/cubit/a
 
 class AuthCubit extends Cubit<AuthState> {
   AuthCubit() : super(const AuthInitial()) {
-    final dataSource = AuthRemoteDataSourceImpl();
-    final repository = AuthRepositoryImpl(dataSource);
-    _loginUseCase = LoginUseCase(repository);
-    _registerUseCase = RegisterUseCase(repository);
+    // final dataSource = AuthRemoteDataSourceImpl();
+    // final repository = AuthRepositoryImpl(dataSource);
+    // _loginUseCase = LoginUseCase(repository);
+    // _registerUseCase = RegisterUseCase(repository);
   }
 
   late final LoginUseCase _loginUseCase;
@@ -31,7 +32,6 @@ class AuthCubit extends Cubit<AuthState> {
 
     switch (result) {
       case Success(:final data):
-        // Save auth token securely
         await SecureStorageHelper.write(
           key: 'auth_token',
           value: 'mock_jwt_token_abc123',
@@ -47,6 +47,11 @@ class AuthCubit extends Cubit<AuthState> {
     required String email,
     required String phone,
     required String password,
+    required String storeName,
+    required String city,
+    String? address,
+    String? description,
+    bool hasDelivery = false,
   }) async {
     emit(const AuthLoading());
 
@@ -55,6 +60,11 @@ class AuthCubit extends Cubit<AuthState> {
       email: email,
       phone: phone,
       password: password,
+      storeName: storeName,
+      city: city,
+      address: address,
+      description: description,
+      hasDelivery: hasDelivery,
     );
 
     switch (result) {
@@ -67,5 +77,13 @@ class AuthCubit extends Cubit<AuthState> {
       case Failure(:final error):
         emit(AuthError(error.message));
     }
+  }
+
+  /// Clears all stored credentials and session data.
+  Future<void> logout() async {
+    emit(const AuthLoading());
+    await SecureStorageHelper.deleteAll();
+    await CacheHelper().removeData(key: 'auth_token');
+    emit(const AuthLoggedOut());
   }
 }

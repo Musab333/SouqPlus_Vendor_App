@@ -1,3 +1,4 @@
+import 'package:souqplus_vendor_app/core/networking/api/dio_consumer.dart';
 import 'package:souqplus_vendor_app/features/authentication/data/models/auth_response_model.dart';
 import 'package:souqplus_vendor_app/features/authentication/data/models/login_request_model.dart';
 import 'package:souqplus_vendor_app/features/authentication/data/models/register_request_model.dart';
@@ -10,14 +11,16 @@ abstract class AuthRemoteDataSource {
 }
 
 class AuthRemoteDataSourceImpl implements AuthRemoteDataSource {
-  // final Dio _dio;
-  // AuthRemoteDataSourceImpl(this._dio);
+  AuthRemoteDataSourceImpl(DioConsumer dioConsumer);
+
+  // final ApiConsumer _api;
+  // AuthRemoteDataSourceImpl(this._api);
 
   @override
   Future<AuthResponseModel> login(LoginRequestModel request) async {
     // TODO: confirm exact endpoint path & payload with backend
-    // final response = await _dio.post(ApiConstants.login, data: request.toJson());
-    // return AuthResponseModel.fromJson(response.data);
+    // final response = await _api.post(ApiEndpoints.login, data: request.toJson());
+    // return AuthResponseModel.fromJson(response);
 
     // Mock response
     await Future.delayed(const Duration(milliseconds: 800));
@@ -25,7 +28,7 @@ class AuthRemoteDataSourceImpl implements AuthRemoteDataSource {
       token: 'mock_jwt_token_abc123',
       user: UserModel(
         id: '1',
-        name: 'مستخدم تجريبي',
+        name: 'أحمد محمد',
         email: 'test@souqplus.com',
         phone: '0912345678',
       ),
@@ -35,8 +38,8 @@ class AuthRemoteDataSourceImpl implements AuthRemoteDataSource {
   @override
   Future<AuthResponseModel> register(RegisterRequestModel request) async {
     // TODO: confirm exact endpoint path & payload with backend
-    // final response = await _dio.post(ApiConstants.register, data: request.toJson());
-    // return AuthResponseModel.fromJson(response.data);
+    // final response = await _api.post(ApiEndpoints.register, data: request.toJson());
+    // return AuthResponseModel.fromJson(response);
 
     // Mock response
     await Future.delayed(const Duration(milliseconds: 800));

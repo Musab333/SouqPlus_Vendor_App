@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:souqplus_vendor_app/core/di/dependency_injection.dart';
 import 'package:souqplus_vendor_app/core/routing/routes_app.dart';
 import 'package:souqplus_vendor_app/core/themes/color_manager.dart';
 import 'package:souqplus_vendor_app/core/themes/font_weight_helper.dart';
@@ -35,7 +36,7 @@ class _LoginScreenState extends State<LoginScreen> {
   @override
   Widget build(BuildContext context) {
     return BlocProvider(
-      create: (_) => AuthCubit(),
+      create: (_) => getIt<AuthCubit>(),
       child: Scaffold(
         backgroundColor: ColorsManager.whiteColor,
         body: SafeArea(
@@ -63,8 +64,8 @@ class _LoginScreenState extends State<LoginScreen> {
                     children: [
                       SizedBox(height: 30.h),
                       const AuthHeaderWidget(
-                        title: 'مرحباً بك',
-                        subtitle: 'سجل دخولك للمتابعة إلى سوق بلس',
+                        title: 'تسجيل دخول التاجر',
+                        subtitle: 'سجل دخولك لمتابعة إدارة متجرك في سوق بلس',
                       ),
 
                       // Email / Phone field
@@ -138,7 +139,14 @@ class _LoginScreenState extends State<LoginScreen> {
                             )
                           : ButtonCustum(
                               textButton: 'تسجيل الدخول',
-                              onPressed: _handleLogin,
+                              onPressed: () {
+                                if (_formKey.currentState?.validate() ?? false) {
+                                  context.read<AuthCubit>().login(
+                                        identifier: _identifierController.text.trim(),
+                                        password: _passwordController.text,
+                                      );
+                                }
+                              },
                             ),
                       SizedBox(height: 24.h),
 
@@ -147,7 +155,7 @@ class _LoginScreenState extends State<LoginScreen> {
                         mainAxisAlignment: MainAxisAlignment.center,
                         children: [
                           Text(
-                            'ليس لديك حساب؟',
+                            'ليس لديك حساب تجاري؟',
                             style: TextStyle(
                               fontSize: 14.sp,
                               color: ColorsManager.lightGrayColor,
@@ -161,7 +169,7 @@ class _LoginScreenState extends State<LoginScreen> {
                               );
                             },
                             child: Text(
-                              'إنشاء حساب',
+                              'سجل متجرك الآن',
                               style: TextStyle(
                                 fontSize: 14.sp,
                                 fontWeight: FontWeightHelper.bold,
@@ -181,14 +189,5 @@ class _LoginScreenState extends State<LoginScreen> {
         ),
       ),
     );
-  }
-
-  void _handleLogin() {
-    if (_formKey.currentState?.validate() ?? false) {
-      context.read<AuthCubit>().login(
-            identifier: _identifierController.text.trim(),
-            password: _passwordController.text,
-          );
-    }
   }
 }

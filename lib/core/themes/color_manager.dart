@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+/// Primary design system color definitions.
 class ColorsManager {
   static const Color mainColor = Color(0xFF9C27B0);
   static const Color primaryColor = Color(0xFFFAFAFA);
@@ -20,3 +21,13 @@ class ColorsManager {
   static const Color surfaceColor = Color(0xFFF1F3F5);
 }
 
+/// Alias / Utility class for backward & forward compatibility across features.
+class ColorManager {
+  static Color get primary => ColorsManager.mainColor;
+  static Color get darkBlue => ColorsManager.blackColor;
+  static Color get gray => ColorsManager.lightGrayColor;
+  static Color get lightGray => ColorsManager.dividerColor;
+  static Color get coralRed => ColorsManager.errorColor;
+  static Color get mainColor => ColorsManager.mainColor;
+  static Color get white => ColorsManager.whiteColor;
+}

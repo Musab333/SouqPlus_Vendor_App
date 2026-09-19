@@ -13,5 +13,10 @@ abstract class AuthRepository {
     required String email,
     required String phone,
     required String password,
+    required String storeName,
+    required String city,
+    String? address,
+    String? description,
+    bool hasDelivery,
   });
 }

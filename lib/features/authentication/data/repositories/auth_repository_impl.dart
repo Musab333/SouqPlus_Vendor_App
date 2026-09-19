@@ -1,4 +1,3 @@
-
 import 'package:souqplus_vendor_app/core/networking/api/api_result.dart';
 import 'package:souqplus_vendor_app/core/networking/errors/api_error_handler.dart';
 import 'package:souqplus_vendor_app/features/authentication/data/datasources/auth_remote_data_source.dart';
@@ -33,6 +32,11 @@ class AuthRepositoryImpl implements AuthRepository {
     required String email,
     required String phone,
     required String password,
+    required String storeName,
+    required String city,
+    String? address,
+    String? description,
+    bool hasDelivery = false,
   }) async {
     try {
       final response = await _dataSource.register(
@@ -41,6 +45,11 @@ class AuthRepositoryImpl implements AuthRepository {
           email: email,
           phone: phone,
           password: password,
+          storeName: storeName,
+          city: city,
+          address: address,
+          description: description,
+          hasDelivery: hasDelivery,
         ),
       );
       return Success(response.user);

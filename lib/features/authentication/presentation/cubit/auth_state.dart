@@ -1,4 +1,3 @@
-
 import 'package:souqplus_vendor_app/features/authentication/domain/entities/user_entity.dart';
 
 /// Auth states for the AuthCubit.
@@ -22,4 +21,8 @@ class AuthSuccess extends AuthState {
 class AuthError extends AuthState {
   final String message;
   const AuthError(this.message);
+}
+
+class AuthLoggedOut extends AuthState {
+  const AuthLoggedOut();
 }
